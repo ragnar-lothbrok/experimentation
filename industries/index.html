@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumen | Industries</title>
+
+  <!-- Adobe Target: pre-hiding snippet (prevents content flicker). Must load before at.js. -->
+  <script>
+    ;(function (win, doc, style, timeout) {
+      var STYLE_ID = 'at-body-style';
+      function getParent() { return doc.getElementsByTagName('head')[0]; }
+      function addStyle(parent, id, def) {
+        if (!parent) { return; }
+        var s = doc.createElement('style');
+        s.id = id; s.innerHTML = def; parent.appendChild(s);
+      }
+      function removeStyle(parent, id) {
+        if (!parent) { return; }
+        var s = doc.getElementById(id);
+        if (!s) { return; }
+        parent.removeChild(s);
+      }
+      addStyle(getParent(), STYLE_ID, style);
+      setTimeout(function () { removeStyle(getParent(), STYLE_ID); }, timeout);
+    }(window, document, 'body {opacity: 0 !important}', 3000));
+  </script>
+
+  <!-- Adobe Target: page details sent with every request (read by js/target-params.js). -->
+  <script>window.pageDetails = { vertical: 'hub', pageType: 'hub', jsonMboxes: [] };</script>
+  <script src="../js/target-settings.js"></script>
+  <script src="../js/target-params.js"></script>
+  <script src="../js/at.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/industries.css">
+</head>
+<body class="ind" data-nav-root="../" data-nav-active="industries" style="--ind: #007BFF; --ind-dark: #0056b3; --ind-soft: #e6f0ff;">
+
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html" class="crumb-home"><svg viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>Home</a>
+    <span class="crumb-sep">&#x203A;</span>
+    <span class="crumb-current">Industries</span>
+  </nav>
+
+<header class="hero hero-sub">
+    <h1>Industries</h1>
+    <p>One page shaped like each kind of customer site, without any brand, so tests can be built and checked on realistic layouts.</p>
+  </header>
+  <main class="container">
+    <p>Every page loads <b>at.js 2.11.8</b> with the same Target property, sends <code>vertical</code> and <code>pageType</code> with every request,
+       asks Target for each marked region as its own location (mbox), and sends a conversion click for each main button.
+       Add <code>?mboxes=1</code> to outline the locations, or <code>?variant=b</code> to see the built-in alternate copy.</p>
+    <div class="ind-industries"><div class="card"><img src="https://picsum.photos/id/1015/400/220" alt="PC maker" loading="lazy"><div class="card-body"><h3>PC maker</h3><p>Product page with a build-your-own configurator, eCoupon, financing and model comparison.</p><p class="ind-mbox-list">Page type: product &middot; vertical: pc</p><p><a href="pc-configurator.html">Open page &rarr;</a></p></div></div><div class="card"><img src="https://picsum.photos/id/1028/400/220" alt="Telecom" loading="lazy"><div class="card-body"><h3>Telecom</h3><p>Plan comparison with line-count pricing, a phone deal, bring-your-own-phone check and switch offer.</p><p class="ind-mbox-list">Page type: plans &middot; vertical: telecom</p><p><a href="mobile-plans.html">Open page &rarr;</a></p></div></div><div class="card"><img src="https://picsum.photos/id/1041/400/220" alt="Beauty retailer" loading="lazy"><div class="card-body"><h3>Beauty retailer</h3><p>Category listing with facets, sort, loyalty points banner and free-gift threshold.</p><p class="ind-mbox-list">Page type: listing &middot; vertical: beauty</p><p><a href="beauty-listing.html">Open page &rarr;</a></p></div></div><div class="card"><img src="https://picsum.photos/id/1054/400/220" alt="Department store" loading="lazy"><div class="card-body"><h3>Department store</h3><p>Apparel product page with colour and size pickers, deal stack, pickup in store and 'complete the look'.</p><p class="ind-mbox-list">Page type: product &middot; vertical: retail</p><p><a href="department-store-product.html">Open page &rarr;</a></p></div></div><div class="card"><img src="https://picsum.photos/id/1067/400/220" alt="Bank" loading="lazy"><div class="card-body"><h3>Bank</h3><p>Credit card landing with offer, rates, card comparison and a 3-step application (account open as the goal).</p><p class="ind-mbox-list">Page type: application &middot; vertical: banking</p><p><a href="bank-card-apply.html">Open page &rarr;</a></p></div></div><div class="card"><img src="https://picsum.photos/id/1080/400/220" alt="Sports club" loading="lazy"><div class="card-body"><h3>Sports club</h3><p>Match tickets, membership tiers, stadium tour and kit store: several goals on one page.</p><p class="ind-mbox-list">Page type: tickets &middot; vertical: sports</p><p><a href="sports-club.html">Open page &rarr;</a></p></div></div><div class="card"><img src="https://picsum.photos/id/1093/400/220" alt="Software company" loading="lazy"><div class="card-body"><h3>Software company</h3><p>Subscription pricing with monthly/yearly toggle, free trial, plan comparison and contact sales.</p><p class="ind-mbox-list">Page type: pricing &middot; vertical: software</p><p><a href="software-pricing.html">Open page &rarr;</a></p></div></div><div class="card"><img src="https://picsum.photos/id/1106/400/220" alt="Travel" loading="lazy"><div class="card-body"><h3>Travel</h3><p>Hotel search results with a search bar, urgency badges, member prices and map toggle.</p><p class="ind-mbox-list">Page type: search &middot; vertical: travel</p><p><a href="travel-hotels.html">Open page &rarr;</a></p></div></div></div>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-inner">
+      <p><strong>Lumen Industries</strong> &middot; sample pages shaped like real customer sites, no brands.</p>
+      <p class="muted">Demo experimentation site &middot; add <code>?mboxes=1</code> to outline every Target location</p>
+    </div>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/mboxes.js"></script>
+  <script src="../js/params.js"></script>
+  <script src="../js/industries.js"></script>
+</body>
+</html>

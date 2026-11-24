@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roamly | Hotels in Lisbon</title>
+
+  <!-- Adobe Target: pre-hiding snippet (prevents content flicker). Must load before at.js. -->
+  <script>
+    ;(function (win, doc, style, timeout) {
+      var STYLE_ID = 'at-body-style';
+      function getParent() { return doc.getElementsByTagName('head')[0]; }
+      function addStyle(parent, id, def) {
+        if (!parent) { return; }
+        var s = doc.createElement('style');
+        s.id = id; s.innerHTML = def; parent.appendChild(s);
+      }
+      function removeStyle(parent, id) {
+        if (!parent) { return; }
+        var s = doc.getElementById(id);
+        if (!s) { return; }
+        parent.removeChild(s);
+      }
+      addStyle(getParent(), STYLE_ID, style);
+      setTimeout(function () { removeStyle(getParent(), STYLE_ID); }, timeout);
+    }(window, document, 'body {opacity: 0 !important}', 3000));
+  </script>
+
+  <!-- Adobe Target: page details sent with every request (read by js/target-params.js). -->
+  <script>window.pageDetails = { vertical: 'travel', pageType: 'search', jsonMboxes: ['travel-price-display'] };</script>
+  <script src="../js/target-settings.js"></script>
+  <script src="../js/target-params.js"></script>
+  <script src="../js/at.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/industries.css">
+</head>
+<body class="ind" data-nav-root="../" data-nav-active="industries" style="--ind: #00838f; --ind-dark: #005a63; --ind-soft: #e0f4f5;">
+
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html" class="crumb-home"><svg viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>Home</a>
+    <span class="crumb-sep">&#x203A;</span>
+    <a href="index.html">Industries</a>
+    <span class="crumb-sep">&#x203A;</span>
+    <span class="crumb-current">Travel: hotel search results</span>
+  </nav>
+
+<div class="ind-site-head"><div class="in">
+    <a class="ind-logo" href="#">roamly</a>
+    <nav class="ind-site-nav"><a href="#">Stays</a><a href="#">Flights</a><a href="#">Cars</a><a href="#">Packages</a><a href="#">Trips</a></nav>
+    <a href="#" class="ind-small" style="margin-left:auto;">Sign in for member prices</a>
+  </div></div>
+
+  <main class="container" style="margin-top:18px;">
+    <form class="ind-panel ind-form ind-searchbar" onsubmit="return false;">
+      <div><label for="dest">Where to?</label><input id="dest" value="Lisbon, Portugal"></div>
+      <div><label for="in">Check-in</label><input id="in" value="Fri, Dec 12"></div>
+      <div><label for="out">Check-out</label><input id="out" value="Mon, Dec 15"></div>
+      <div><label for="guests">Guests</label><select id="guests"><option>2 adults, 1 room</option><option>1 adult</option><option>Family</option></select></div>
+      <button class="btn" data-track-mbox="travel-search">Search</button>
+    </form>
+    <div id="mbox-travel-member-banner" data-mbox-region="travel-member-banner"><div class="ind-panel ind-section" style="background:var(--ind-soft);">Members save 10% or more on over 100,000 hotels. <a href="#" data-track-mbox="travel-member-join">Sign in or join free</a></div></div>
+    <div class="ind-sortbar"><span><b>612 properties</b> in Lisbon</span><label class="ind-small">Sort <select><option>Recommended</option><option>Price (low to high)</option><option>Guest rating</option><option>Distance from centre</option></select></label></div>
+    <div id="mbox-travel-results-top" data-mbox-region="travel-results-top"></div>
+    <div class="ind-panel ind-hotel"><img src="https://picsum.photos/id/164/400/280" alt="Harbourview Hotel" loading="lazy"><div><h3 style="margin:0;">Harbourview Hotel</h3><p class="ind-muted ind-small">City centre &middot; 0.4 km from the old town</p><span class="ind-pill">Free cancellation</span></div><div class="ind-hotel-price"><b>8.9 Excellent</b><div class="ind-small ind-muted">1,201 reviews</div><div class="price" style="font-size:1.4rem;">$<span data-night="159">159</span><span class="ind-was">$<span data-night="189">189</span></span></div><div class="ind-small ind-muted" data-price-unit>per night</div><button class="btn btn-sm" data-track-mbox="travel-select-room">See rooms</button></div></div><div class="ind-panel ind-hotel"><img src="https://picsum.photos/id/171/400/280" alt="Casa Lumen Suites" loading="lazy"><div><h3 style="margin:0;">Casa Lumen Suites</h3><p class="ind-muted ind-small">Beachfront &middot; pool &middot; breakfast included</p><span class="ind-pill">Only 2 rooms left</span></div><div class="ind-hotel-price"><b>9.2 Superb</b><div class="ind-small ind-muted">842 reviews</div><div class="price" style="font-size:1.4rem;">$<span data-night="219">219</span><span class="ind-was">$<span data-night="245">245</span></span></div><div class="ind-small ind-muted" data-price-unit>per night</div><button class="btn btn-sm" data-track-mbox="travel-select-room">See rooms</button></div></div><div class="ind-panel ind-hotel"><img src="https://picsum.photos/id/178/400/280" alt="Parkside Inn" loading="lazy"><div><h3 style="margin:0;">Parkside Inn</h3><p class="ind-muted ind-small">Near the station &middot; free Wi-Fi</p><span class="ind-pill">Pay at the property</span></div><div class="ind-hotel-price"><b>8.1 Very good</b><div class="ind-small ind-muted">2,310 reviews</div><div class="price" style="font-size:1.4rem;">$<span data-night="99">99</span><span class="ind-was">$<span data-night="119">119</span></span></div><div class="ind-small ind-muted" data-price-unit>per night</div><button class="btn btn-sm" data-track-mbox="travel-select-room">See rooms</button></div></div>
+    <div id="mbox-travel-xsell" data-mbox-region="travel-xsell"><div class="ind-panel ind-section"><h3 style="margin-top:0;">Add a flight and save up to $240</h3><p class="ind-muted">Book your hotel and flight together.</p><button class="btn btn-outline" data-track-mbox="travel-bundle-click">See packages</button></div></div>
+    <div class="notice" data-hide-if="variant=b"><strong>Default:</strong> recommended sort.</div>
+    <div class="notice notice-alt exp-hidden" data-show-if="variant=b"><strong>Variant B:</strong> total price for the stay instead of per night.</div>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-inner">
+      <p><strong>Lumen Industries</strong> &middot; sample pages shaped like real customer sites, no brands.</p>
+      <p class="muted">Demo experimentation site &middot; add <code>?mboxes=1</code> to outline every Target location</p>
+    </div>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/mboxes.js"></script>
+  <script src="../js/params.js"></script>
+  <script src="../js/industries.js"></script>
+</body>
+</html>

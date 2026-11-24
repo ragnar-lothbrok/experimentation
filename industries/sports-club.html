@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FC Aurora | Tickets, Membership & Store</title>
+
+  <!-- Adobe Target: pre-hiding snippet (prevents content flicker). Must load before at.js. -->
+  <script>
+    ;(function (win, doc, style, timeout) {
+      var STYLE_ID = 'at-body-style';
+      function getParent() { return doc.getElementsByTagName('head')[0]; }
+      function addStyle(parent, id, def) {
+        if (!parent) { return; }
+        var s = doc.createElement('style');
+        s.id = id; s.innerHTML = def; parent.appendChild(s);
+      }
+      function removeStyle(parent, id) {
+        if (!parent) { return; }
+        var s = doc.getElementById(id);
+        if (!s) { return; }
+        parent.removeChild(s);
+      }
+      addStyle(getParent(), STYLE_ID, style);
+      setTimeout(function () { removeStyle(getParent(), STYLE_ID); }, timeout);
+    }(window, document, 'body {opacity: 0 !important}', 3000));
+  </script>
+
+  <!-- Adobe Target: page details sent with every request (read by js/target-params.js). -->
+  <script>window.pageDetails = { vertical: 'sports', pageType: 'tickets', jsonMboxes: ['club-section-order'] };</script>
+  <script src="../js/target-settings.js"></script>
+  <script src="../js/target-params.js"></script>
+  <script src="../js/at.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/industries.css">
+</head>
+<body class="ind" data-nav-root="../" data-nav-active="industries" style="--ind: #3a2e8f; --ind-dark: #221a5c; --ind-soft: #ecebf8;">
+
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html" class="crumb-home"><svg viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>Home</a>
+    <span class="crumb-sep">&#x203A;</span>
+    <a href="index.html">Industries</a>
+    <span class="crumb-sep">&#x203A;</span>
+    <span class="crumb-current">Sports club: tickets & membership</span>
+  </nav>
+
+<div class="ind-site-head"><div class="in">
+    <a class="ind-logo" href="#">FC AURORA</a>
+    <nav class="ind-site-nav"><a href="#">News</a><a href="#">Team</a><a href="#">Tickets</a><a href="#">Membership</a><a href="#">Stadium tour</a><a href="#">Store</a><a href="#">TV</a></nav>
+    <select class="ind-small" aria-label="Language" style="margin-left:auto;"><option>English</option><option>Español</option><option>Français</option></select>
+  </div></div>
+
+  <section class="ind-hero"><div class="in">
+    <div>
+      <div id="mbox-club-hero" data-mbox-region="club-hero"><div class="ind-eyebrow">Matchday</div><h1>Be there on Saturday.</h1><p>Tickets for the league clash are on general sale now. Members get priority until Thursday.</p></div>
+      <button class="btn btn-light" data-track-mbox="club-hero-tickets">Buy tickets</button>
+      <button class="btn btn-ghost" data-track-mbox="club-hero-membership">Become a member</button>
+    </div>
+    <img src="https://picsum.photos/id/1058/700/440" alt="Stadium" loading="lazy">
+  </div></section>
+
+  <main class="container">
+    <div data-sections>
+    <section data-section="fixtures"><h2 class="section-title">Upcoming matches</h2>
+    <div id="mbox-club-fixtures" data-mbox-region="club-fixtures"><div class="ind-fixtures"><div class="ind-fixture"><div class="date">SAT<small>Dec 6</small></div><div><b>FC Aurora vs Real Ostra</b><div class="ind-muted ind-small">League &middot; 21:00 &middot; Aurora Stadium</div></div><button class="btn btn-sm" data-track-mbox="club-ticket-click">From &euro;45</button></div><div class="ind-fixture"><div class="date">WED<small>Dec 10</small></div><div><b>FC Aurora vs Sporting Lume</b><div class="ind-muted ind-small">Champions Cup &middot; 21:00</div></div><button class="btn btn-sm" data-track-mbox="club-ticket-click">From &euro;75</button></div><div class="ind-fixture"><div class="date">SUN<small>Dec 14</small></div><div><b>FC Aurora vs Atlético Brisa</b><div class="ind-muted ind-small">League &middot; 18:30</div></div><button class="btn btn-sm" data-track-mbox="club-ticket-click">Members only</button></div></div></div></section>
+
+    <section data-section="membership"><h2 class="section-title" style="margin-top:40px;">Membership</h2>
+    <div id="mbox-club-membership" data-mbox-region="club-membership"><div class="ind-plans">
+      <div class="ind-plan"><b>Digital</b><div class="amt">&euro;0<small>/yr</small></div><ul><li>Club newsletter</li><li>Highlights</li></ul><button class="btn btn-outline" data-track-mbox="club-member-select">Join free</button></div>
+      <div class="ind-plan best"><span class="flag">Best value</span><b>Supporter</b><div class="amt">&euro;49<small>/yr</small></div><ul><li>Ticket priority window</li><li>10% off in store</li><li>Member card and welcome pack</li></ul><button class="btn" data-track-mbox="club-member-select">Join</button></div>
+      <div class="ind-plan"><b>Premium</b><div class="amt">&euro;129<small>/yr</small></div><ul><li>Everything in Supporter</li><li>Stadium tour for two</li><li>Club TV included</li></ul><button class="btn btn-outline" data-track-mbox="club-member-select">Join</button></div>
+    </div></div></section>
+    </div>
+
+    <div class="ind-section ind-two">
+      <div id="mbox-club-store" data-mbox-region="club-store"><div class="ind-panel"><span class="ind-pill">Official store</span><h3>New home kit 2026/27</h3><img src="https://picsum.photos/id/177/600/340" alt="Home kit" loading="lazy"><p>Personalise with any player name. &euro;95</p><button class="btn" data-track-mbox="club-store-click">Shop the kit</button></div></div>
+      <div id="mbox-club-tour" data-mbox-region="club-tour"><div class="ind-panel"><span class="ind-pill">Stadium tour</span><h3>Walk the tunnel</h3><img src="https://picsum.photos/id/1031/600/340" alt="Stadium tour" loading="lazy"><p>Museum, dressing room and pitchside. From &euro;28.</p><button class="btn" data-track-mbox="club-tour-click">Book a tour</button></div></div>
+    </div>
+    <div class="notice" data-hide-if="variant=b"><strong>Default:</strong> tickets first.</div>
+    <div class="notice notice-alt exp-hidden" data-show-if="variant=b"><strong>Variant B:</strong> membership first, tickets after.</div>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-inner">
+      <p><strong>Lumen Industries</strong> &middot; sample pages shaped like real customer sites, no brands.</p>
+      <p class="muted">Demo experimentation site &middot; add <code>?mboxes=1</code> to outline every Target location</p>
+    </div>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/mboxes.js"></script>
+  <script src="../js/params.js"></script>
+  <script src="../js/industries.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meridian Bank | Cash Back Credit Card</title>
+
+  <!-- Adobe Target: pre-hiding snippet (prevents content flicker). Must load before at.js. -->
+  <script>
+    ;(function (win, doc, style, timeout) {
+      var STYLE_ID = 'at-body-style';
+      function getParent() { return doc.getElementsByTagName('head')[0]; }
+      function addStyle(parent, id, def) {
+        if (!parent) { return; }
+        var s = doc.createElement('style');
+        s.id = id; s.innerHTML = def; parent.appendChild(s);
+      }
+      function removeStyle(parent, id) {
+        if (!parent) { return; }
+        var s = doc.getElementById(id);
+        if (!s) { return; }
+        parent.removeChild(s);
+      }
+      addStyle(getParent(), STYLE_ID, style);
+      setTimeout(function () { removeStyle(getParent(), STYLE_ID); }, timeout);
+    }(window, document, 'body {opacity: 0 !important}', 3000));
+  </script>
+
+  <!-- Adobe Target: page details sent with every request (read by js/target-params.js). -->
+  <script>window.pageDetails = { vertical: 'banking', pageType: 'application', jsonMboxes: ['bank-form-config'] };</script>
+  <script src="../js/target-settings.js"></script>
+  <script src="../js/target-params.js"></script>
+  <script src="../js/at.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/industries.css">
+</head>
+<body class="ind" data-nav-root="../" data-nav-active="industries" style="--ind: #1f4e9c; --ind-dark: #122f61; --ind-soft: #e8eef9;">
+
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html" class="crumb-home"><svg viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>Home</a>
+    <span class="crumb-sep">&#x203A;</span>
+    <a href="index.html">Industries</a>
+    <span class="crumb-sep">&#x203A;</span>
+    <span class="crumb-current">Bank: credit card application</span>
+  </nav>
+
+<div class="ind-site-head"><div class="in">
+    <a class="ind-logo" href="#">Meridian Bank</a>
+    <nav class="ind-site-nav"><a href="#">Checking</a><a href="#">Savings</a><a href="#">Credit cards</a><a href="#">Mortgages</a><a href="#">Loans</a><a href="#">Investing</a></nav>
+    <a href="#" class="btn btn-sm" style="margin-left:auto;">Sign on</a>
+  </div></div>
+
+  <section class="ind-hero"><div class="in">
+    <div>
+      <div id="mbox-bank-hero" data-mbox-region="bank-hero"><div class="ind-eyebrow">Cash back card</div><h1>Earn a $200 bonus after $500 in purchases in 3 months.</h1><p>Unlimited 2% cash back. $0 annual fee. 0% intro APR for 15 months on purchases and balance transfers.</p></div>
+      <a href="#apply" class="btn btn-light" data-track-mbox="bank-hero-apply">Apply now</a>
+      <p class="ind-small" style="margin-top:12px;opacity:0.85;">Checking won't affect your credit score: <a href="#" style="color:#fff;" data-track-mbox="bank-preapproval-click">see if you're pre-approved</a></p>
+    </div>
+    <img src="https://picsum.photos/id/1048/700/440" alt="Credit card" loading="lazy">
+  </div></section>
+
+  <main class="container">
+    <div class="ind-trust ind-section">
+      <div><b>2%</b>cash back on every purchase</div><div><b>$0</b>annual fee</div><div><b>0% intro APR</b>15 months</div><div><b>19.24%&ndash;29.24%</b>variable APR after</div>
+    </div>
+
+    <div id="mbox-bank-compare" data-mbox-region="bank-compare"><div class="ind-section"><h2 class="section-title">Compare cards</h2><div class="ind-plans">
+      <div class="ind-plan best"><span class="flag">Selected</span><b>Cash Back</b><div class="amt">2%<small> unlimited</small></div><ul><li>$200 bonus</li><li>$0 annual fee</li></ul></div>
+      <div class="ind-plan"><b>Travel Rewards</b><div class="amt">3x<small> on travel</small></div><ul><li>60,000-point bonus</li><li>$95 annual fee</li></ul><a href="#" data-track-mbox="bank-compare-click">See card</a></div>
+      <div class="ind-plan"><b>Balance Transfer</b><div class="amt">0%<small> for 21 months</small></div><ul><li>No bonus</li><li>$0 annual fee</li></ul><a href="#" data-track-mbox="bank-compare-click">See card</a></div>
+    </div></div></div>
+
+    <div class="ind-two ind-section" id="apply">
+      <div class="ind-panel">
+        <h2 style="margin-top:0;">Apply in about 5 minutes</h2>
+        <form class="ind-form" data-steps>
+          <div class="ind-steps"><span>1. About you</span><span>2. Income</span><span>3. Review</span></div>
+          <fieldset data-step="1" style="border:0;padding:0;">
+            <div class="row"><div><label for="fn">First name</label><input id="fn" required autocomplete="off"></div><div><label for="ln">Last name</label><input id="ln" required autocomplete="off"></div></div>
+            <label for="em">Email</label><input id="em" type="email" required autocomplete="off">
+            <label for="zip">ZIP code</label><input id="zip" inputmode="numeric" required autocomplete="off">
+            <button class="btn" style="margin-top:14px;" data-next data-track-mbox="bank-step1-complete">Continue</button>
+          </fieldset>
+          <fieldset data-step="2" style="border:0;padding:0;">
+            <label for="emp">Employment</label><select id="emp" required><option value="">Choose</option><option>Employed</option><option>Self-employed</option><option>Retired</option><option>Student</option></select>
+            <label for="inc">Total annual income</label><input id="inc" inputmode="numeric" placeholder="$" required autocomplete="off">
+            <div data-field="housing"><label for="hous">Monthly housing payment</label><input id="hous" inputmode="numeric" placeholder="$" autocomplete="off"></div>
+            <button class="btn btn-outline" style="margin-top:14px;" data-back>Back</button> <button class="btn" data-next data-track-mbox="bank-step2-complete">Continue</button>
+          </fieldset>
+          <fieldset data-step="3" style="border:0;padding:0;">
+            <p>Review your details and the card terms. This demo sends nothing anywhere.</p>
+            <label style="font-weight:normal;"><input type="checkbox" required style="width:auto;"> I agree to the terms and conditions</label>
+            <button class="btn btn-outline" style="margin-top:14px;" data-back>Back</button> <button class="btn" type="submit" data-track-mbox="bank-application-submit">Submit application</button>
+          </fieldset>
+          <div data-done style="display:none;"><div id="mbox-bank-confirmation" data-mbox-region="bank-confirmation"><h3>Application received</h3><p>Demo only: nothing was sent. In a real flow this is the account-open conversion.</p></div></div>
+        </form>
+      </div>
+      <div>
+        <div id="mbox-bank-side-offer" data-mbox-region="bank-side-offer"><div class="ind-panel"><h3 style="margin-top:0;">Already a customer?</h3><p>Sign on to apply with your details filled in, and get a decision in seconds.</p><a href="#" data-track-mbox="bank-signon-apply">Sign on to apply</a></div></div>
+        <div class="ind-panel" style="margin-top:16px;"><h3 style="margin-top:0;">What you need</h3><ul class="ind-check"><li>Social Security number</li><li>Annual income</li><li>Home address</li></ul></div>
+      </div>
+    </div>
+    <div class="notice" data-hide-if="variant=b"><strong>Default:</strong> three-step form.</div>
+    <div class="notice notice-alt exp-hidden" data-show-if="variant=b"><strong>Variant B:</strong> pre-approval check before the form.</div>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-inner">
+      <p><strong>Lumen Industries</strong> &middot; sample pages shaped like real customer sites, no brands.</p>
+      <p class="muted">Demo experimentation site &middot; add <code>?mboxes=1</code> to outline every Target location</p>
+    </div>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/mboxes.js"></script>
+  <script src="../js/params.js"></script>
+  <script src="../js/industries.js"></script>
+</body>
+</html>

@@ -337,11 +337,41 @@ video, iframe { display: block; width: 100%; border: none; }
   margin: 0 auto;
   padding: 14px 20px 0;
   font-size: 0.85rem;
-  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
-.crumbs a { color: var(--primary); text-decoration: none; }
-.crumbs a:hover { text-decoration: underline; }
-.crumbs span { margin: 0 6px; opacity: 0.6; }
+.crumbs a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
+}
+.crumbs a:hover {
+  background: var(--bg);
+  color: var(--primary);
+}
+.crumbs .crumb-current {
+  color: var(--text);
+  font-weight: 500;
+}
+.crumbs .crumb-sep {
+  color: var(--muted);
+  opacity: 0.5;
+  font-size: 0.7rem;
+}
+.crumbs .crumb-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.crumbs .crumb-home svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
 
 /* Product listings */
 .product-grid {

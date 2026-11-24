@@ -31,6 +31,20 @@
         { label: 'Slider', href: 'showcase/slider.html' }
       ]
     },
+    {
+      key: 'industries', label: 'Industries', href: 'industries/index.html',
+      children: [
+        { label: 'Overview', href: 'industries/index.html' },
+        { label: 'PC maker', href: 'industries/pc-configurator.html' },
+        { label: 'Telecom', href: 'industries/mobile-plans.html' },
+        { label: 'Beauty retailer', href: 'industries/beauty-listing.html' },
+        { label: 'Department store', href: 'industries/department-store-product.html' },
+        { label: 'Bank', href: 'industries/bank-card-apply.html' },
+        { label: 'Sports club', href: 'industries/sports-club.html' },
+        { label: 'Software', href: 'industries/software-pricing.html' },
+        { label: 'Travel', href: 'industries/travel-hotels.html' }
+      ]
+    },
     { key: 'about', label: 'About', href: 'about.html' }
   ];
 

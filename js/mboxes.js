@@ -2,6 +2,8 @@
 // Each entry maps a Target mbox (location) name to a CSS selector on the page.
 // A getOffer request is only fired when the selector exists on the current page,
 // so this single file can be safely included on every page.
+// Any element marked data-mbox-region="<name>" is also requested as mbox <name>
+// (the Industries pages mark their regions this way instead of listing them here).
 (function () {
   var MBOXES = [
     { mbox: 'home-hero', selector: '#mbox-home-hero' },
@@ -13,6 +15,25 @@
     { mbox: 'learn-hero', selector: '#mbox-learn-hero' },
     { mbox: 'showcase-hero', selector: '#mbox-showcase-hero' }
   ];
+
+  function pageParams() {
+    var d = window.pageDetails || {};
+    var p = { page: window.location.pathname };
+    if (d.vertical) { p.vertical = d.vertical; }
+    if (d.pageType) { p.pageType = d.pageType; }
+    return p;
+  }
+
+  // Listed mboxes plus every data-mbox-region on the page that isn't listed.
+  function allMboxes() {
+    var seen = {};
+    MBOXES.forEach(function (c) { seen[c.mbox] = true; });
+    var found = Array.prototype.slice.call(document.querySelectorAll('[data-mbox-region]')).map(function (el) {
+      var name = el.getAttribute('data-mbox-region');
+      return { mbox: name, selector: '[data-mbox-region="' + name + '"]' };
+    }).filter(function (c) { if (seen[c.mbox]) { return false; } seen[c.mbox] = true; return true; });
+    return MBOXES.concat(found);
+  }
 
   function log() {
     if (window.console && console.log) {
@@ -27,7 +48,7 @@
     log('getOffer request -> mbox "' + cfg.mbox + '" (' + cfg.selector + ')');
     adobe.target.getOffer({
       mbox: cfg.mbox,
-      params: { page: window.location.pathname },
+      params: pageParams(),
       success: function (offer) {
         // offer is an array of actions. An empty array = no experience delivered
         // to this mbox (property/audience/activation mismatch), so default stays.
@@ -53,6 +74,95 @@
     });
   }
 
+  // ---- Non-visual (form-based) mboxes ------------------------------------------------
+  // A non-visual mbox has no element on the page. Target returns a JSON offer (settings)
+  // and the page's own code acts on it: change defaults, order, copy or flags.
+  // Every page asks for "site-flags"; a page adds its own through
+  // window.pageDetails.jsonMboxes = ['pc-config-defaults', ...].
+  // The handler for each name is window.jsonOfferHandlers[name](json).
+  // Preview without an activity: ?mock=<mbox name> applies window.jsonOfferSamples[name].
+  var GLOBAL_JSON_MBOXES = ['site-flags'];
+
+  // site-flags: site-wide switches every page understands.
+  //   promoBanner (bool)  show / hide the promo banner (pages with data-toggle="promo")
+  //   promoText (string)  replace the promo banner or the Industries top strip text
+  //   hideBeta (bool)     hide beta notices (data-toggle="beta")
+  //   theme (string)      a CSS colour for buttons and links, e.g. "#0a7a2f"
+  window.jsonOfferHandlers = window.jsonOfferHandlers || {};
+  window.jsonOfferSamples = window.jsonOfferSamples || {};
+  window.jsonOfferHandlers['site-flags'] = function (j) {
+    var promos = document.querySelectorAll('[data-toggle="promo"], .ind-strip');
+    Array.prototype.forEach.call(promos, function (el) {
+      if (j.promoBanner === true) { el.classList.remove('exp-hidden'); el.style.display = ''; }
+      if (j.promoBanner === false) { el.style.display = 'none'; }
+      if (j.promoText) {
+        // Replace the message, keep its link or button.
+        var t = el.querySelector('[data-mbox-region]') || el;
+        var keep = t.querySelector('a, button');
+        t.textContent = j.promoText + ' ';
+        if (keep) { t.appendChild(keep); }
+      }
+    });
+    if (j.hideBeta) { Array.prototype.forEach.call(document.querySelectorAll('[data-toggle="beta"]'), function (el) { el.style.display = 'none'; }); }
+    if (j.theme) { document.documentElement.style.setProperty('--primary', j.theme); document.body.style.setProperty('--ind', j.theme); }
+  };
+  window.jsonOfferSamples['site-flags'] = { promoBanner: true, promoText: 'Cyber week: 20% off everything with code CYBER20.', hideBeta: true, theme: '#0a7a2f' };
+
+  function jsonFrom(offer) {
+    // at.js 2.x JSON offers arrive as [{ action: 'setJson', content: [ {...} ] }]
+    for (var i = 0; i < (offer || []).length; i++) {
+      var a = offer[i];
+      if (a && a.action === 'setJson') {
+        return Array.isArray(a.content) ? a.content[0] : a.content;
+      }
+      if (a && a.content && typeof a.content === 'object' && !Array.isArray(a.content)) { return a.content; }
+    }
+    return null;
+  }
+
+  function applyJson(name, json, source) {
+    var fn = (window.jsonOfferHandlers || {})[name];
+    if (!fn) { log('No handler for non-visual mbox "' + name + '"', json); return; }
+    try {
+      fn(json);
+      log('Applied ' + source + ' JSON for "' + name + '"', json);
+      document.documentElement.setAttribute('data-json-' + name, source);
+    } catch (e) {
+      if (window.console) { console.error('[Target] JSON handler error "' + name + '"', e); }
+    }
+  }
+
+  function jsonMboxNames() {
+    var d = window.pageDetails || {};
+    var names = GLOBAL_JSON_MBOXES.concat(d.jsonMboxes || []);
+    return names.filter(function (n, i) { return names.indexOf(n) === i; });
+  }
+
+  function requestJsonMbox(name) {
+    log('getOffer request -> non-visual mbox "' + name + '"');
+    adobe.target.getOffer({
+      mbox: name,
+      params: pageParams(),
+      success: function (offer) {
+        var json = jsonFrom(offer);
+        if (!json) { log('No JSON offer for "' + name + '" - page defaults kept.'); return; }
+        applyJson(name, json, 'target');
+      },
+      error: function (status, error) {
+        if (window.console) { console.warn('[Target] getOffer failed for "' + name + '"', status, error); }
+      }
+    });
+  }
+
+  function applyMocks() {
+    var m = (window.location.search.match(/[?&]mock=([^&]+)/) || [])[1];
+    if (!m) { return; }
+    decodeURIComponent(m).split(',').forEach(function (name) {
+      var sample = (window.jsonOfferSamples || {})[name];
+      if (sample) { applyJson(name, sample, 'mock'); } else { log('No sample JSON for "' + name + '"'); }
+    });
+  }
+
   // Conversion tracking: any element with data-track-mbox="<name>" fires a
   // trackEvent click request to Target when clicked. Used to define metrics/goals.
   function initConversionTracking() {
@@ -71,7 +181,7 @@
       adobe.target.trackEvent({
         mbox: name,
         type: 'click',
-        params: { clickedId: el.id || '', page: window.location.pathname }
+        params: Object.assign({ clickedId: el.id || '' }, pageParams())
       });
       if (window.console) { console.log('[Target] trackEvent fired: ' + name); }
     });
@@ -79,6 +189,8 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     initConversionTracking();
+    // Mocks run after every DOMContentLoaded handler (page scripts register their handlers there).
+    setTimeout(applyMocks, 0);
 
     var ready = window.adobe && adobe.target && typeof adobe.target.getOffer === 'function';
     if (!ready) {
@@ -87,6 +199,7 @@
       }
       return;
     }
-    MBOXES.forEach(requestMbox);
+    allMboxes().forEach(requestMbox);
+    jsonMboxNames().forEach(requestJsonMbox);
   });
 })();

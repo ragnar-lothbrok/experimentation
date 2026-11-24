@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glowhaus | Skincare, Makeup & Hair</title>
+
+  <!-- Adobe Target: pre-hiding snippet (prevents content flicker). Must load before at.js. -->
+  <script>
+    ;(function (win, doc, style, timeout) {
+      var STYLE_ID = 'at-body-style';
+      function getParent() { return doc.getElementsByTagName('head')[0]; }
+      function addStyle(parent, id, def) {
+        if (!parent) { return; }
+        var s = doc.createElement('style');
+        s.id = id; s.innerHTML = def; parent.appendChild(s);
+      }
+      function removeStyle(parent, id) {
+        if (!parent) { return; }
+        var s = doc.getElementById(id);
+        if (!s) { return; }
+        parent.removeChild(s);
+      }
+      addStyle(getParent(), STYLE_ID, style);
+      setTimeout(function () { removeStyle(getParent(), STYLE_ID); }, timeout);
+    }(window, document, 'body {opacity: 0 !important}', 3000));
+  </script>
+
+  <!-- Adobe Target: page details sent with every request (read by js/target-params.js). -->
+  <script>window.pageDetails = { vertical: 'beauty', pageType: 'listing', jsonMboxes: ['beauty-sort'] };</script>
+  <script src="../js/target-settings.js"></script>
+  <script src="../js/target-params.js"></script>
+  <script src="../js/at.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/industries.css">
+</head>
+<body class="ind" data-nav-root="../" data-nav-active="industries" style="--ind: #f15a24; --ind-dark: #b23a0d; --ind-soft: #fff0e8;">
+
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html" class="crumb-home"><svg viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>Home</a>
+    <span class="crumb-sep">&#x203A;</span>
+    <a href="index.html">Industries</a>
+    <span class="crumb-sep">&#x203A;</span>
+    <span class="crumb-current">Beauty retailer: shop by category</span>
+  </nav>
+
+<div class="ind-strip"><span id="mbox-beauty-strip" data-mbox-region="beauty-strip">Members earn 3x points this week. <a href="#" data-track-mbox="beauty-join-click">Join free</a></span></div>
+  <div class="ind-site-head"><div class="in">
+    <a class="ind-logo" href="#">glowhaus</a>
+    <nav class="ind-site-nav"><a href="#">New</a><a href="#">Makeup</a><a href="#">Skincare</a><a href="#">Hair</a><a href="#">Fragrance</a><a href="#">Gifts</a><a href="#">Sale</a></nav>
+    <input class="ind-search" placeholder="Search beauty" aria-label="Search">
+  </div></div>
+
+  <main class="container">
+    <div id="mbox-beauty-hero" data-mbox-region="beauty-hero"><div class="ind-panel" style="margin:18px 0;display:flex;gap:18px;align-items:center;flex-wrap:wrap;"><div style="flex:1;min-width:220px;"><h1 style="margin:0;">Holiday beauty, gifted</h1><p class="ind-muted">Free 7-piece gift with any $75 purchase.</p></div><button class="btn" data-track-mbox="beauty-hero-click">Shop gifts</button></div></div>
+    <div class="ind-plp">
+      <aside class="ind-facets">
+        <h4>Category</h4>
+        <label><input type="checkbox" data-facet="cat:skincare"> Skincare</label>
+        <label><input type="checkbox" data-facet="cat:makeup"> Makeup</label>
+        <label><input type="checkbox" data-facet="cat:hair"> Hair</label>
+        <label><input type="checkbox" data-facet="cat:fragrance"> Fragrance</label>
+        <h4>Brand</h4>
+        <label><input type="checkbox" data-facet="brand:Dermaline"> Dermaline</label>
+        <label><input type="checkbox" data-facet="brand:Petal&amp;Co"> Petal &amp; Co</label>
+        <label><input type="checkbox" data-facet="brand:Aurae"> Aurae</label>
+        <label><input type="checkbox" data-facet="brand:Lumière"> Lumière</label>
+        <label><input type="checkbox" data-facet="brand:Nocturne"> Nocturne</label>
+        <div id="mbox-beauty-facet-promo" data-mbox-region="beauty-facet-promo"><div class="ind-panel ind-small" style="margin-top:16px;">Take the skin quiz and get a routine in 2 minutes. <a href="#" data-track-mbox="beauty-quiz-click">Start</a></div></div>
+      </aside>
+      <section>
+        <div class="ind-sortbar"><span><b data-count>8</b> results</span>
+          <label class="ind-small">Sort <select><option>Best sellers</option><option>Top rated</option><option>Price low to high</option><option>New</option></select></label></div>
+        <div id="mbox-beauty-grid-top" data-mbox-region="beauty-grid-top"></div>
+        <div class="ind-tiles"><div class="ind-tile" data-cat="skincare" data-brand="Lumière" data-rating="4.7" data-price="38" data-new="1" data-name="Hydra Glow Serum"><img src="https://picsum.photos/id/1060/300/300" alt="Hydra Glow Serum" loading="lazy"><div class="b"><span class=ind-pill>New</span><span class="brand-n">Lumière</span><span class="name">Hydra Glow Serum</span><span class="rating">&#9733; 4.7 <span class="ind-muted">(237)</span></span><span class="price">$38.00</span><button class="btn btn-sm" data-track-mbox="beauty-add-to-bag">Add to bag</button></div></div><div class="ind-tile" data-cat="makeup" data-brand="Petal&Co" data-rating="4.5" data-price="24" data-new="0" data-name="Velvet Matte Lipstick"><img src="https://picsum.photos/id/1061/300/300" alt="Velvet Matte Lipstick" loading="lazy"><div class="b"><span class="brand-n">Petal & Co</span><span class="name">Velvet Matte Lipstick</span><span class="rating">&#9733; 4.5 <span class="ind-muted">(92)</span></span><span class="price">$24.00</span><button class="btn btn-sm" data-track-mbox="beauty-add-to-bag">Add to bag</button></div></div><div class="ind-tile" data-cat="skincare" data-brand="Dermaline" data-rating="4.8" data-price="32" data-new="0" data-name="Daily Mineral SPF 50"><img src="https://picsum.photos/id/1062/300/300" alt="Daily Mineral SPF 50" loading="lazy"><div class="b"><span class="brand-n">Dermaline</span><span class="name">Daily Mineral SPF 50</span><span class="rating">&#9733; 4.8 <span class="ind-muted">(410)</span></span><span class="price">$32.00</span><button class="btn btn-sm" data-track-mbox="beauty-add-to-bag">Add to bag</button></div></div><div class="ind-tile" data-cat="hair" data-brand="Aurae" data-rating="4.6" data-price="29" data-new="0" data-name="Repair Hair Mask"><img src="https://picsum.photos/id/1063/300/300" alt="Repair Hair Mask" loading="lazy"><div class="b"><span class=ind-pill>Sale</span><span class="brand-n">Aurae</span><span class="name">Repair Hair Mask</span><span class="rating">&#9733; 4.6 <span class="ind-muted">(155)</span></span><span class="price">$29.00</span><button class="btn btn-sm" data-track-mbox="beauty-add-to-bag">Add to bag</button></div></div><div class="ind-tile" data-cat="makeup" data-brand="Petal&Co" data-rating="4.4" data-price="19" data-new="0" data-name="Brow Sculpt Pencil"><img src="https://picsum.photos/id/1064/300/300" alt="Brow Sculpt Pencil" loading="lazy"><div class="b"><span class="brand-n">Petal & Co</span><span class="name">Brow Sculpt Pencil</span><span class="rating">&#9733; 4.4 <span class="ind-muted">(61)</span></span><span class="price">$19.00</span><button class="btn btn-sm" data-track-mbox="beauty-add-to-bag">Add to bag</button></div></div><div class="ind-tile" data-cat="fragrance" data-brand="Nocturne" data-rating="4.9" data-price="88" data-new="1" data-name="Eau de Parfum 50 ml"><img src="https://picsum.photos/id/1065/300/300" alt="Eau de Parfum 50 ml" loading="lazy"><div class="b"><span class=ind-pill>New</span><span class="brand-n">Nocturne</span><span class="name">Eau de Parfum 50 ml</span><span class="rating">&#9733; 4.9 <span class="ind-muted">(74)</span></span><span class="price">$88.00</span><button class="btn btn-sm" data-track-mbox="beauty-add-to-bag">Add to bag</button></div></div><div class="ind-tile" data-cat="skincare" data-brand="Dermaline" data-rating="4.6" data-price="18" data-new="0" data-name="Gentle Foam Cleanser"><img src="https://picsum.photos/id/1066/300/300" alt="Gentle Foam Cleanser" loading="lazy"><div class="b"><span class=ind-pill>Sale</span><span class="brand-n">Dermaline</span><span class="name">Gentle Foam Cleanser</span><span class="rating">&#9733; 4.6 <span class="ind-muted">(302)</span></span><span class="price">$18.00</span><button class="btn btn-sm" data-track-mbox="beauty-add-to-bag">Add to bag</button></div></div><div class="ind-tile" data-cat="hair" data-brand="Aurae" data-rating="4.3" data-price="26" data-new="0" data-name="Heat Shield Spray"><img src="https://picsum.photos/id/1067/300/300" alt="Heat Shield Spray" loading="lazy"><div class="b"><span class="brand-n">Aurae</span><span class="name">Heat Shield Spray</span><span class="rating">&#9733; 4.3 <span class="ind-muted">(48)</span></span><span class="price">$26.00</span><button class="btn btn-sm" data-track-mbox="beauty-add-to-bag">Add to bag</button></div></div></div>
+        <div id="mbox-beauty-reco" data-mbox-region="beauty-reco"><div class="ind-section"><h3>Recommended for you</h3><p class="ind-muted">Default recommendations; Target can replace this row.</p></div></div>
+      </section>
+    </div>
+    <div class="notice" data-hide-if="variant=b"><strong>Default:</strong> sorted by best sellers.</div>
+    <div class="notice notice-alt exp-hidden" data-show-if="variant=b"><strong>Variant B:</strong> ratings shown first on tiles.</div>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-inner">
+      <p><strong>Lumen Industries</strong> &middot; sample pages shaped like real customer sites, no brands.</p>
+      <p class="muted">Demo experimentation site &middot; add <code>?mboxes=1</code> to outline every Target location</p>
+    </div>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/mboxes.js"></script>
+  <script src="../js/params.js"></script>
+  <script src="../js/industries.js"></script>
+</body>
+</html>
