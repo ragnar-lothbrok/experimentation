@@ -11,7 +11,8 @@
       children: [
         { label: 'All Gear', href: 'shop/index.html' },
         { label: 'Cameras', href: 'shop/cameras.html' },
-        { label: 'Lenses', href: 'shop/lenses.html' }
+        { label: 'Lenses', href: 'shop/lenses.html' },
+        { label: 'Cart', href: 'shop/cart.html' }
       ]
     },
     {
@@ -45,6 +46,7 @@
         { label: 'Travel', href: 'industries/travel-hotels.html' }
       ]
     },
+    { key: 'ai', label: 'AI test lab', href: 'ai/index.html' },
     { key: 'about', label: 'About', href: 'about.html' }
   ];
 

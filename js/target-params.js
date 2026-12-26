@@ -11,5 +11,8 @@ function targetPageParams() {
   var d = window.pageDetails || {};
   if (d.vertical) { params.vertical = d.vertical; }
   if (d.pageType) { params.pageType = d.pageType; }
+  if (d.productId) { params.productId = d.productId; }
+  // AI referral context (js/ai-referral.js): aiReferral, aiSource, aiAttribution, aiIntent...
+  if (window.aiReferral) { Object.assign(params, window.aiReferral.params()); }
   return params;
 }

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI test lab | Lumen</title>
+  <script>window.pageDetails = { vertical: 'photo', pageType: 'ai-lab' };</script>
+
+  <!-- Adobe Target: pre-hiding snippet (prevents content flicker). Must load before at.js. -->
+  <script>
+    ;(function (win, doc, style, timeout) {
+      var STYLE_ID = 'at-body-style';
+      function getParent() { return doc.getElementsByTagName('head')[0]; }
+      function addStyle(parent, id, def) {
+        if (!parent) { return; }
+        var s = doc.createElement('style');
+        s.id = id; s.innerHTML = def; parent.appendChild(s);
+      }
+      function removeStyle(parent, id) {
+        if (!parent) { return; }
+        var s = doc.getElementById(id);
+        if (!s) { return; }
+        parent.removeChild(s);
+      }
+      addStyle(getParent(), STYLE_ID, style);
+      setTimeout(function () { removeStyle(getParent(), STYLE_ID); }, timeout);
+    }(window, document, 'body {opacity: 0 !important}', 3000));
+  </script>
+
+  <script src="../js/target-settings.js"></script>
+  <script src="../js/ai-referral.js"></script>
+  <script src="../js/target-params.js"></script>
+  <script src="../js/at.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-nav-root="../" data-nav-active="ai">
+
+  <div class="promo-banner exp-hidden" data-toggle="promo">
+    🎉 Free next-day shipping this week — code <strong>LUMEN24</strong> at checkout.
+    <button class="btn btn-sm" data-track-mbox="promo-click">Shop the sale</button>
+  </div>
+
+  <main class="container">
+    <h1>AI test lab</h1>
+    <p>Start a visit the way an AI assistant would send it, then check what the site detected and recorded.</p>
+
+    <h2 class="section-title">1. Start a visit</h2>
+    <div class="lab-form">
+      <label>Coming from
+        <select id="lab-source">
+          <option value="chatgpt.com">ChatGPT</option><option value="perplexity.ai">Perplexity</option>
+          <option value="gemini.google.com">Gemini</option><option value="copilot.microsoft.com">Copilot</option>
+          <option value="claude.ai">Claude</option><option value="google">Google search (not AI)</option>
+        </select></label>
+      <label>Landing page <select id="lab-page"><option value="">Home page</option></select></label>
+      <label>Use case <select id="lab-intent"><option value="">Not known</option></select></label>
+      <label>Product they found <select id="lab-product"><option value="">Not known</option></select></label>
+      <label>Experience <select id="lab-exp"></select></label>
+    </div>
+    <code class="lab-url" id="lab-url"></code>
+    <p><a class="btn" id="lab-open" target="_blank" rel="noopener">Open this visit</a></p>
+    <p>These links use <code>utm_source</code>, so they count as tagged referrals. To test an observed referral,
+      paste the site link into an AI chat and click it there.</p>
+
+    <h2 class="section-title" style="margin-top:40px;">2. This tab's visit</h2>
+    <div class="table-wrap"><table class="compare" id="lab-visit"></table></div>
+
+    <h2 class="section-title" style="margin-top:40px;">3. Recorded in this browser</h2>
+    <p>Counts of visits, not page views. Previews are labelled. For real results, use the report in Target.</p>
+    <div class="table-wrap"><table class="compare" id="lab-report"></table></div>
+    <h3>Latest events</h3>
+    <div class="table-wrap"><table class="compare" id="lab-events"></table></div>
+    <p><button class="btn btn-sm btn-outline" id="lab-clear">Clear recorded events</button></p>
+  </main>
+
+  <footer class="footer">
+    <div class="foot-inner">
+      <p><strong>Lumen</strong> &middot; Cameras, lenses &amp; creative gear.</p>
+      <p class="muted">Demo experimentation site &middot; Hosted on GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script src="../js/nav.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/catalog.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/ai-experiences.js"></script>
+  <script src="../js/mboxes.js"></script>
+  <script src="../js/params.js"></script>
+  <script src="../js/ai-lab.js"></script>
+</body>
+</html>

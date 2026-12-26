@@ -21,6 +21,8 @@
     var p = { page: window.location.pathname };
     if (d.vertical) { p.vertical = d.vertical; }
     if (d.pageType) { p.pageType = d.pageType; }
+    if (d.productId) { p.productId = d.productId; }
+    if (window.aiReferral) { Object.assign(p, window.aiReferral.params()); }
     return p;
   }
 
@@ -120,11 +122,14 @@
     return null;
   }
 
+  // Tells the page that a non-visual mbox is finished: offer applied, no offer, or error.
+  function settled(name) { document.dispatchEvent(new CustomEvent('json-mbox-settled', { detail: name })); }
+
   function applyJson(name, json, source) {
     var fn = (window.jsonOfferHandlers || {})[name];
     if (!fn) { log('No handler for non-visual mbox "' + name + '"', json); return; }
     try {
-      fn(json);
+      fn(json, source);
       log('Applied ' + source + ' JSON for "' + name + '"', json);
       document.documentElement.setAttribute('data-json-' + name, source);
     } catch (e) {
@@ -145,21 +150,29 @@
       params: pageParams(),
       success: function (offer) {
         var json = jsonFrom(offer);
-        if (!json) { log('No JSON offer for "' + name + '" - page defaults kept.'); return; }
+        if (!json) { log('No JSON offer for "' + name + '" - page defaults kept.'); settled(name); return; }
         applyJson(name, json, 'target');
+        settled(name);
       },
       error: function (status, error) {
         if (window.console) { console.warn('[Target] getOffer failed for "' + name + '"', status, error); }
+        settled(name);
       }
     });
   }
 
+  // ?mock=<mbox> or ?mock=<mbox>:<sample>, comma separated.
+  function mockKeys() {
+    var m = new URLSearchParams(window.location.search).get('mock');
+    return m ? m.split(',') : [];
+  }
+
   function applyMocks() {
-    var m = (window.location.search.match(/[?&]mock=([^&]+)/) || [])[1];
-    if (!m) { return; }
-    decodeURIComponent(m).split(',').forEach(function (name) {
-      var sample = (window.jsonOfferSamples || {})[name];
-      if (sample) { applyJson(name, sample, 'mock'); } else { log('No sample JSON for "' + name + '"'); }
+    mockKeys().forEach(function (key) {
+      var sample = (window.jsonOfferSamples || {})[key];
+      var name = key.split(':')[0];
+      if (sample) { applyJson(name, sample, 'mock'); } else { log('No sample JSON for "' + key + '"'); }
+      settled(name);
     });
   }
 
@@ -181,7 +194,8 @@
       adobe.target.trackEvent({
         mbox: name,
         type: 'click',
-        params: Object.assign({ clickedId: el.id || '' }, pageParams())
+        params: Object.assign({ clickedId: el.id || '' }, pageParams(),
+          el.getAttribute('data-product') ? { productId: el.getAttribute('data-product') } : {})
       });
       if (window.console) { console.log('[Target] trackEvent fired: ' + name); }
     });
@@ -200,6 +214,9 @@
       return;
     }
     allMboxes().forEach(requestMbox);
-    jsonMboxNames().forEach(requestJsonMbox);
+    // A mocked mbox is not requested, so a live activity cannot overwrite the preview
+    // and the preview is not counted as a visitor in that activity.
+    var mocked = mockKeys().map(function (k) { return k.split(':')[0]; });
+    jsonMboxNames().filter(function (n) { return mocked.indexOf(n) === -1; }).forEach(requestJsonMbox);
   });
 })();

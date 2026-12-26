@@ -51,6 +51,7 @@ def page(file, title, vertical, page_type, colors, body, crumb=None, json_mbox=N
   <!-- Adobe Target: page details sent with every request (read by js/target-params.js). -->
   <script>window.pageDetails = {{ vertical: '{vertical}', pageType: '{page_type}', jsonMboxes: [{"'" + json_mbox + "'" if json_mbox else ''}] }};</script>
   <script src="../js/target-settings.js"></script>
+  <script src="../js/ai-referral.js"></script>
   <script src="../js/target-params.js"></script>
   <script src="../js/at.js"></script>
   <link rel="stylesheet" href="../css/style.css">

@@ -26,10 +26,14 @@
     }(window, document, 'body {opacity: 0 !important}', 3000));
   </script>
 
+  <!-- Page details: asks Target for the ai-referral-experience mbox. -->
+  <script>window.pageDetails = { vertical: 'photo', pageType: 'home', jsonMboxes: ['ai-referral-experience'] };</script>
+
   <!-- Adobe Target: settings (Target-only, no Analytics). Must load before at.js. -->
   <script src="js/target-settings.js"></script>
 
   <!-- Adobe Target: page-level params (property token). Must load before at.js. -->
+  <script src="js/ai-referral.js"></script>
   <script src="js/target-params.js"></script>
 
   <!-- Adobe Target: at.js 2.x (self-hosted). Download from Target UI and place at js/at.js -->
@@ -44,6 +48,9 @@
     🎉 Free next-day shipping this week — code <strong>LUMEN24</strong> at checkout.
     <button class="btn btn-sm" data-track-mbox="promo-click">Shop the sale</button>
   </div>
+
+  <!-- Filled by the ai-referral-experience mbox (js/ai-experiences.js). Hidden by default. -->
+  <section id="ai-landing" class="exp-hidden"></section>
 
   <header class="hero">
     <h1>Capture light. Tell better stories.</h1>
@@ -145,6 +152,9 @@
 
   <script src="js/nav.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ai-experiences.js"></script>
   <script src="js/mboxes.js"></script>
   <script src="js/params.js"></script>
 </body>

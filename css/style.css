@@ -412,3 +412,26 @@ video, iframe { display: block; width: 100%; border: none; }
   }
   .has-dropdown.open > .dropdown { display: block; }
 }
+
+/* Product pages, cart and AI experiences */
+.ai-pending .hero { visibility: hidden; }
+#ai-landing { background: var(--card); }
+#ai-landing h1 { margin: 0 0 8px; }
+.ai-lead { color: var(--muted); margin: 0 0 20px; }
+.product h3 a, .compare th a { color: inherit; }
+.pdp { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start; }
+.pdp img { width: 100%; border-radius: 10px; display: block; }
+.pdp-info { display: flex; flex-direction: column; gap: 12px; }
+.pdp-info h1, .pdp-info p { margin: 0; }
+.pdp-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ai-points { margin: 0; padding-left: 20px; }
+#ai-product section { margin-top: 32px; }
+.table-wrap { overflow-x: auto; }
+.compare { width: 100%; border-collapse: collapse; background: var(--card); }
+.compare th, .compare td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #ddd; vertical-align: top; }
+.compare td.num, .compare th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.lab-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.lab-form label { font-size: 0.9rem; color: var(--muted); }
+.lab-form select { display: block; width: 100%; margin-top: 4px; padding: 9px; font: inherit; color: var(--text); background: var(--card); border: 1px solid #bbb; border-radius: 5px; }
+.lab-url { display: block; margin: 16px 0; padding: 12px; background: var(--card); border-radius: 5px; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .pdp { grid-template-columns: 1fr; } }

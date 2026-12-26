@@ -26,3 +26,9 @@ The pages are generated: edit `tools/build_industries.py`, then run
 Every page asks Target for `site-flags`, and each Industries page for one more JSON mbox
 (form-based activities). See [NON_VISUAL_MBOXES.md](NON_VISUAL_MBOXES.md) for the list,
 sample JSON offers, `?mock=<mbox>` previews and how to set up the activity in Target.
+
+## AI referral experiments
+
+The site detects visitors sent by AI assistants and can change the home page and product pages for
+them. Start at **AI test lab** (`ai/index.html`); the Target setup is in
+[AI_EXPERIMENTS.md](AI_EXPERIMENTS.md).
