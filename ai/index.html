@@ -57,6 +57,7 @@
       <label>Product they found <select id="lab-product"><option value="">Not known</option></select></label>
       <label>Experience <select id="lab-exp"></select></label>
     </div>
+    <label class="lab-check"><input type="checkbox" id="lab-new" checked> Open as a new visitor, so Target picks an experience again</label>
     <code class="lab-url" id="lab-url"></code>
     <p><a class="btn" id="lab-open" target="_blank" rel="noopener">Open this visit</a></p>
     <p>These links use <code>utm_source</code>, so they count as tagged referrals. To test an observed referral,
@@ -65,7 +66,18 @@
     <h2 class="section-title" style="margin-top:40px;">2. This tab's visit</h2>
     <div class="table-wrap"><table class="compare" id="lab-visit"></table></div>
 
-    <h2 class="section-title" style="margin-top:40px;">3. Recorded in this browser</h2>
+    <h2 class="section-title" style="margin-top:40px;">3. One test for everyone: AI vs non-AI visits</h2>
+    <p>The <code>pdp-buy-box</code> test runs on product pages for all visitors. A is the normal page. B adds returns,
+      warranty and shipping next to the button. The split shows whether AI visits respond differently.</p>
+    <p>
+      <a class="btn btn-sm" id="lab-ai" target="_blank" rel="noopener">New ChatGPT visitor</a>
+      <a class="btn btn-sm btn-outline" id="lab-nonai" target="_blank" rel="noopener">New Google visitor</a>
+    </p>
+    <div class="table-wrap"><table class="compare" id="lab-split"></table></div>
+    <p>Orders are shown as visits that ordered out of visits that saw the version, in this browser only.
+      A few test visits show that tracking works. They cannot show which version is better.</p>
+
+    <h2 class="section-title" style="margin-top:40px;">4. Everything recorded in this browser</h2>
     <p>Counts of visits, not page views. Previews are labelled. For real results, use the report in Target.</p>
     <div class="table-wrap"><table class="compare" id="lab-report"></table></div>
     <h3>Latest events</h3>

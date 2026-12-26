@@ -6,7 +6,8 @@
     ['ai-referral-experience:category', 'Preview B: category landing'], ['ai-referral-experience:product', 'Preview C: product landing']];
   var PDP = [['', 'Let Target decide'], ['ai-product-experience:control', 'Preview: normal product page'],
     ['ai-product-experience:message', 'Preview: use-case message'], ['ai-product-experience:trust', 'Preview: trust block'],
-    ['ai-product-experience:compare', 'Preview: comparison'], ['ai-product-experience', 'Preview: all three']];
+    ['ai-product-experience:compare', 'Preview: comparison'], ['ai-product-experience', 'Preview: all three'],
+    ['pdp-buy-box:control', 'Preview: all-visitor test A'], ['pdp-buy-box:reassurance', 'Preview: all-visitor test B']];
 
   function options(sel, rows) {
     rows.forEach(function (r) { sel.add(new Option(r[1], r[0])); });
@@ -26,6 +27,7 @@
     if ($('intent').value) { url.searchParams.set('intent', $('intent').value); }
     if (!page && $('product').value) { url.searchParams.set('product', $('product').value); }
     if ($('exp').value) { url.searchParams.set('mock', $('exp').value); }
+    if ($('new').checked) { url.searchParams.set('newvisitor', '1'); }
     $('product').disabled = !!page; // landing on a product page already says which product
     $('url').textContent = url.href;
     $('open').href = url.href;
@@ -46,30 +48,59 @@
     });
   }
 
+  // Groups exposures by key(e). For each group: the visits exposed, and what they did afterwards.
+  function summarise(events, key) {
+    var groups = {};
+    events.forEach(function (e) {
+      if (e.type !== 'exposure') { return; }
+      var k = key(e);
+      if (!k) { return; }
+      var g = groups[k] = groups[k] || { mbox: e.mbox, experience: e.experience, aiSource: e.aiSource, since: {}, add_to_cart: {}, purchase: {}, revenue: 0 };
+      g.since[e.visit] = g.since[e.visit] || e.time;
+    });
+    Object.keys(groups).forEach(function (k) {
+      var g = groups[k];
+      events.forEach(function (e) {
+        if (!g[e.type] || !g.since[e.visit] || e.time < g.since[e.visit] || (e.experiences || {})[g.mbox] !== g.experience) { return; }
+        g[e.type][e.visit] = 1;
+        if (e.type === 'purchase') { g.revenue += e.revenue; }
+      });
+    });
+    return groups;
+  }
+  function count(o) { return Object.keys(o).length; }
+
+  function renderSplit(events) {
+    var NAMES = { control: 'A: normal page', reassurance: 'B: returns, warranty, shipping' };
+    var groups = summarise(events, function (e) {
+      return e.mbox === 'pdp-buy-box' && e.experience + '|' + (e.aiSource === 'none' ? 'other' : 'ai');
+    });
+    var seen = Object.keys(groups).map(function (k) { return k.split('|')[0]; });
+    var rows = ['control', 'reassurance'].concat(seen).filter(function (x, i, all) { return all.indexOf(x) === i; }).map(function (exp) {
+      var cells = [];
+      ['ai', 'other'].forEach(function (who) {
+        var g = groups[exp + '|' + who];
+        if (!g) { cells.push('0', '-'); return; }
+        var n = count(g.since), orders = count(g.purchase);
+        cells.push(String(n), orders + ' of ' + n + ' (' + Math.round(100 * orders / n) + '%)');
+      });
+      var base = exp.replace(' (preview)', '');
+      return [(NAMES[base] || base) + (base !== exp ? ' (preview)' : '')].concat(cells);
+    });
+    table($('split'), ['Version', 'AI visits', 'AI orders', 'Non-AI visits', 'Non-AI orders'], rows);
+  }
+
   function render() {
     var p = window.aiReferral.params();
     table($('visit'), ['Sent to Target as', 'Value'], Object.keys(p).map(function (k) { return [k, p[k]]; }));
 
     var events = window.lumenStore.events();
-    var groups = {};
-    events.forEach(function (e) {
-      if (e.type !== 'exposure') { return; }
-      var key = [e.mbox, e.experience, e.aiSource].join('|');
-      var g = groups[key] = groups[key] || { row: [e.mbox, e.experience, e.aiSource], since: {} };
-      g.since[e.visit] = g.since[e.visit] || e.time;
-    });
+    renderSplit(events);
+    var groups = summarise(events, function (e) { return [e.mbox, e.experience, e.aiSource].join('|'); });
     table($('report'), ['Mbox', 'Experience', 'AI source', 'Visits', 'Added to cart', 'Ordered', 'Revenue'],
       Object.keys(groups).sort().map(function (k) {
         var g = groups[k];
-        // Only what happened after the visit saw this experience.
-        var after = events.filter(function (e) {
-          return g.since[e.visit] && e.time >= g.since[e.visit] && (e.experiences || {})[g.row[0]] === g.row[1];
-        });
-        var visits = function (type) {
-          var s = {}; after.forEach(function (e) { if (e.type === type) { s[e.visit] = 1; } }); return Object.keys(s).length;
-        };
-        var revenue = after.reduce(function (n, e) { return n + (e.type === 'purchase' ? e.revenue : 0); }, 0);
-        return g.row.concat(Object.keys(g.since).length, visits('add_to_cart'), visits('purchase'), '$' + revenue.toLocaleString('en-US'));
+        return [g.mbox, g.experience, g.aiSource, count(g.since), count(g.add_to_cart), count(g.purchase), '$' + g.revenue.toLocaleString('en-US')];
       }), 'No experience has been shown yet. Start a visit above.');
 
     table($('events'), ['Time', 'Event', 'AI source', 'Referral type', 'Page', 'Detail'], events.slice(-15).reverse().map(function (e) {
@@ -79,7 +110,10 @@
   }
 
   $('page').addEventListener('change', function () { experiences(); build(); });
-  ['source', 'intent', 'product', 'exp'].forEach(function (id) { $(id).addEventListener('change', build); });
+  ['source', 'intent', 'product', 'exp', 'new'].forEach(function (id) { $(id).addEventListener('change', build); });
+  [['ai', 'chatgpt.com', 'referral'], ['nonai', 'google', 'organic']].forEach(function (v) {
+    $(v[0]).href = '../shop/products/lumen-pocket.html?utm_source=' + v[1] + '&utm_medium=' + v[2] + '&newvisitor=1';
+  });
   $('clear').addEventListener('click', function () { window.lumenStore.clearEvents(); render(); });
   window.addEventListener('storage', render); // updates while the test visit runs in another tab
   experiences(); build(); render();

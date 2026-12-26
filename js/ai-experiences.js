@@ -1,6 +1,7 @@
-// What the two AI mboxes do to the page. Both are non-visual (JSON offers), see AI_EXPERIMENTS.md.
+// What the experiment mboxes do to the page. All are non-visual (JSON offers), see AI_EXPERIMENTS.md.
 //   ai-referral-experience  home page:     control | category | product landing
 //   ai-product-experience   product pages: use-case message, trust block, comparison, button text
+//   pdp-buy-box             product pages: an ordinary test for ALL visitors, AI or not
 (function () {
   var C = window.LUMEN_CATALOG;
   var H = window.jsonOfferHandlers = window.jsonOfferHandlers || {};
@@ -127,4 +128,22 @@
   S['ai-product-experience:message'] = { experience: 'message', useCaseMessage: true };
   S['ai-product-experience:trust'] = { experience: 'trust', trust: true };
   S['ai-product-experience:compare'] = { experience: 'compare', compare: true };
+
+  // ---- Product pages, all visitors ---------------------------------------------------
+  // JSON: { experience: 'control' | 'reassurance', points?: [text, ...] }
+  // Nothing here looks at the AI source: it is only used to split the results afterwards.
+  H['pdp-buy-box'] = function (json, source) {
+    var box = document.getElementById('buy-box');
+    if (!box) { return; }
+    if (json.experience !== 'control' && json.experience !== 'reassurance') {
+      throw new Error('experience must be control or reassurance');
+    }
+    var points = Array.isArray(json.points) ? json.points : ['30-day returns', '2-year warranty', 'Free shipping over $99'];
+    box.innerHTML = json.experience === 'control' ? '' :
+      '<ul class="ai-points">' + points.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>';
+    window.lumenStore.expose('pdp-buy-box', json.experience, source);
+  };
+  S['pdp-buy-box'] = { experience: 'reassurance' };
+  S['pdp-buy-box:control'] = { experience: 'control' };
+  S['pdp-buy-box:reassurance'] = { experience: 'reassurance' };
 })();

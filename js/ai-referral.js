@@ -50,6 +50,17 @@
   var navEntry = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
   var isArrival = !!(refHost || q.get('utm_source')) && (navEntry.type || 'navigate') === 'navigate';
 
+  // ?newvisitor=1 (AI test lab links): forget the Target visitor and the cart, so Target picks
+  // an experience again. Without this a browser always gets the same one.
+  if (isArrival && q.get('newvisitor') === '1') {
+    ['mbox', 'mboxEdgeCluster'].forEach(function (name) {
+      ['', '; domain=' + location.hostname, '; domain=.' + location.hostname].forEach(function (d) {
+        document.cookie = name + '=; path=/; max-age=0' + d;
+      });
+    });
+    try { localStorage.removeItem('lumen.cart'); } catch (e) { /* storage blocked */ }
+  }
+
   var visit = read();
   var isNew = !visit || isArrival;
   if (isNew) {

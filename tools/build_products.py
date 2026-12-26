@@ -94,7 +94,7 @@ def page(pid, p, shell):
                      "availability": "https://schema.org/InStock", "url": f"{SITE}shop/products/{pid}.html"}}
     head, crumb_home, foot = shell
     details = json.dumps({"vertical": "photo", "pageType": "product", "productId": pid,
-                          "jsonMboxes": ["ai-product-experience"]})
+                          "jsonMboxes": ["pdp-buy-box", "ai-product-experience"]})
     head = re.sub(r"<title>.*?</title>",
                   lambda _: f'<title>{e(p["name"])} | Lumen</title>\n'
                             f'  <meta name="description" content="{e(p["summary"])}">\n'
@@ -121,6 +121,8 @@ def page(pid, p, shell):
         <div class="rating">&#9733; {p["rating"]}</div>
         <p>{e(p["summary"])}</p>
         <div class="price">{money(p["price"])}{was}</div>
+        <!-- Filled by the pdp-buy-box mbox (all-visitor test). Empty by default. -->
+        <div id="buy-box"></div>
         <div class="pdp-actions">
           <button class="btn" id="pdp-add" data-track-mbox="cart-add" data-product="{pid}">Add to cart</button>
           <a class="btn btn-outline" href="../cart.html">View cart</a>

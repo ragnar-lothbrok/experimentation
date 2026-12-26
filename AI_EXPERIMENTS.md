@@ -57,6 +57,31 @@ Same settings, location `ai-product-experience` (every page in `shop/products/`)
 `ctaText` changes the Add to cart wording. Avoid running both activities on the same visitors
 at first: a visitor who sees both makes it unclear which one caused the order.
 
+## Activity 3: one test for all visitors, split by AI and non-AI
+
+An ordinary product page test. Everyone can enter, and the AI source is used only to split the results.
+
+| Setting | Value |
+|---|---|
+| Type | A/B test, Form-Based Experience Composer |
+| Location | `pdp-buy-box` (every page in `shop/products/`) |
+| Audience | All Visitors |
+| Traffic | 50 / 50 |
+| Goal | Viewed an mbox, `orderConfirmPage` |
+| Audiences for reporting | `AI visits`: `aiReferral` equals `yes`. `Non-AI visits`: `aiReferral` equals `no` |
+
+| Experience | JSON offer |
+|---|---|
+| A: normal page | `{"experience": "control"}` |
+| B: returns, warranty and shipping by the button | `{"experience": "reassurance"}` |
+
+Add the reporting audiences before activating. In the report, switch between them to compare how
+each group responded. B can take its own wording with `"points": ["...", "..."]`.
+
+The AI test lab has the same split for the current browser. Its links open as a new visitor
+(`newvisitor=1` clears the Target cookie and the demo cart), so each one counts as a visitor in
+Target. Do not run this together with activity 2, which changes the same pages.
+
 ## Testing
 
 Open **AI test lab** in the menu. It builds visit links, shows what this tab sends to Target, and
