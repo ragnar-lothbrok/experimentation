@@ -1,4 +1,4 @@
-"""Builds shop/products/<id>.html and js/catalog.js from the catalogue below.
+"""Builds shop/products/<id>.html, js/catalog.js and sitemap.xml from the catalogue below.
 
 Run from the repo root:  python3 tools/build_products.py .
 The page head and footer are taken from shop/cameras.html, so change them there.
@@ -7,6 +7,7 @@ Prices and names on shop/*.html are typed by hand: keep them in step with this l
 import html
 import json
 import pathlib
+import random
 import re
 import sys
 
@@ -78,11 +79,49 @@ PRODUCTS = {
 }
 
 
+POLICIES = {"returns": "30-day returns", "warranty": "2-year warranty", "shipping": "Free shipping on orders over $99"}
+
+
+def page_groups():
+    """Page split for AI agents that only read HTML: half of each category gets the facts block (B).
+
+    Every visitor sees the same page at a given URL. The seed is fixed so a rebuild never moves a page.
+    """
+    rng = random.Random(20261226)
+    groups = {}
+    for cat in CATEGORIES:
+        ids = sorted(i for i, p in PRODUCTS.items() if p["category"] == cat)
+        rng.shuffle(ids)
+        groups.update({pid: "B" if n < len(ids) // 2 else "A" for n, pid in enumerate(ids)})
+    return groups
+
+
+def facts(pid, p):
+    e = html.escape
+    others = sorted((i for i, o in PRODUCTS.items() if o["category"] == p["category"] and i != pid),
+                    key=lambda i: abs(PRODUCTS[i]["price"] - p["price"]))[:2]
+    rows = [("Price", money(p["price"])), ("Rating", f'{p["rating"]} out of 5'), ("Specs", ", ".join(p["tags"])),
+            ("Best for", p["bestFor"]), ("Returns", POLICIES["returns"]), ("Warranty", POLICIES["warranty"]),
+            ("Shipping", POLICIES["shipping"])]
+    body = "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in rows)
+    compare = "".join(f'<li><a href="{i}.html">{e(PRODUCTS[i]["name"])}</a>: {money(PRODUCTS[i]["price"])}, '
+                      f'{e(", ".join(PRODUCTS[i]["tags"]))}. Best for {e(PRODUCTS[i]["bestFor"][0].lower() + PRODUCTS[i]["bestFor"][1:])}.</li>'
+                      for i in others)
+    return f"""
+    <details class="facts">
+      <summary>Full details, returns and warranty</summary>
+      <table class="compare"><tbody>{body}</tbody></table>
+      <h2>Similar products</h2>
+      <ul>{compare}</ul>
+    </details>
+"""
+
+
 def money(n):
     return f"${n:,}"
 
 
-def page(pid, p, shell):
+def page(pid, p, shell, group):
     e = html.escape
     was = f' <span class="was">{money(p["was"])}</span>' if p["was"] else ""
     cat = CATEGORIES[p["category"]]
@@ -92,9 +131,19 @@ def page(pid, p, shell):
           "image": IMG % (p["imageId"], "800/500"), "url": f"{SITE}shop/products/{pid}.html",
           "offers": {"@type": "Offer", "price": p["price"], "priceCurrency": "USD",
                      "availability": "https://schema.org/InStock", "url": f"{SITE}shop/products/{pid}.html"}}
+    if group == "B":
+        ld["offers"]["hasMerchantReturnPolicy"] = {
+            "@type": "MerchantReturnPolicy", "applicableCountry": "US", "merchantReturnDays": 30,
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow"}
+        ld["offers"]["warranty"] = {"@type": "WarrantyPromise", "durationOfWarranty": {
+            "@type": "QuantitativeValue", "value": 2, "unitCode": "ANN"}}
+        ld["additionalProperty"] = [{"@type": "PropertyValue", "name": "Best for", "value": p["bestFor"]},
+                                    {"@type": "PropertyValue", "name": "Specs", "value": ", ".join(p["tags"])}]
     head, crumb_home, foot = shell
     details = json.dumps({"vertical": "photo", "pageType": "product", "productId": pid,
-                          "jsonMboxes": ["pdp-buy-box", "ai-product-experience"]})
+                          "agentPageGroup": group,
+                          "jsonMboxes": ["pdp-buy-box", "ai-product-experience", "agent-tools"]})
+    head = re.sub(r"\n  <script>window\.pageDetails = .*?</script>", "", head)
     head = re.sub(r"<title>.*?</title>",
                   lambda _: f'<title>{e(p["name"])} | Lumen</title>\n'
                             f'  <meta name="description" content="{e(p["summary"])}">\n'
@@ -132,7 +181,7 @@ def page(pid, p, shell):
 
     <!-- Filled by the ai-product-experience mbox (js/ai-experiences.js). Empty by default. -->
     <div id="ai-product"></div>
-  </main>
+{facts(pid, p) if group == "B" else ""}  </main>
 
 {foot}"""
 
@@ -146,14 +195,21 @@ def main(root):
              deeper[deeper.index('  <footer class="footer">'):])
     out = root / "shop/products"
     out.mkdir(parents=True, exist_ok=True)
+    groups = page_groups()
     for pid, p in PRODUCTS.items():
-        (out / f"{pid}.html").write_text(page(pid, p, shell))
-    products = {pid: {**{k: v for k, v in p.items() if k != "imageId"}, "image": IMG % (p["imageId"], "800/500")}
+        (out / f"{pid}.html").write_text(page(pid, p, shell, groups[pid]))
+    products = {pid: {**{k: v for k, v in p.items() if k != "imageId"}, "image": IMG % (p["imageId"], "800/500"),
+                      "agentPageGroup": groups[pid]}
                 for pid, p in PRODUCTS.items()}
-    data = {"categories": CATEGORIES, "intents": INTENTS, "products": products}
+    data = {"categories": CATEGORIES, "intents": INTENTS, "policies": POLICIES, "products": products}
     (root / "js/catalog.js").write_text(
         "// Generated by tools/build_products.py. Do not edit by hand.\n"
         f"window.LUMEN_CATALOG = {json.dumps(data, indent=2, ensure_ascii=False)};\n")
+    urls = ["index.html", "shop/index.html", "shop/cameras.html", "shop/lenses.html"]
+    urls += [f"shop/products/{pid}.html" for pid in PRODUCTS]
+    (root / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     print(f"{len(PRODUCTS)} product pages and js/catalog.js written")
 
 

@@ -19,6 +19,8 @@
       type: type, time: new Date().toISOString(), visit: v.id,
       aiSource: v.source, aiAttribution: v.attribution, aiIntent: v.intent || '',
       landingPage: v.landingPage, page: location.pathname,
+      visitorType: window.aiReferral && window.aiReferral.isAgent ? 'agent' : 'person_or_unknown',
+      agentPageGroup: (window.pageDetails || {}).agentPageGroup || '',
       experiences: Object.assign({}, v.experiences)
     }, data || {});
     write(EVENTS, read(EVENTS, []).concat(ev).slice(-MAX_EVENTS));

@@ -25,6 +25,11 @@ window.LUMEN_CATALOG = {
       "text": "Starting with the ones that suit video best."
     }
   },
+  "policies": {
+    "returns": "30-day returns",
+    "warranty": "2-year warranty",
+    "shipping": "Free shipping on orders over $99"
+  },
   "products": {
     "lumen-x100": {
       "name": "Lumen X100",
@@ -43,7 +48,8 @@ window.LUMEN_CATALOG = {
         "travel": "A compact APS-C body: more image quality than a pocket camera, without a full-frame load.",
         "video": "Records 4K, so one body covers both stills and clips."
       },
-      "image": "https://picsum.photos/id/250/800/500"
+      "image": "https://picsum.photos/id/250/800/500",
+      "agentPageGroup": "A"
     },
     "lumen-z7": {
       "name": "Lumen Z7 Full-Frame",
@@ -61,7 +67,8 @@ window.LUMEN_CATALOG = {
       "reasons": {
         "portrait": "The full-frame sensor gives softer backgrounds, and 45MP leaves room to crop."
       },
-      "image": "https://picsum.photos/id/119/800/500"
+      "image": "https://picsum.photos/id/119/800/500",
+      "agentPageGroup": "B"
     },
     "lumen-pocket": {
       "name": "Lumen Pocket",
@@ -80,7 +87,8 @@ window.LUMEN_CATALOG = {
         "travel": "The smallest camera we sell, so it is the one you will actually carry.",
         "video": "Set up for vlogging: small, quick to start and easy to hold at arm's length."
       },
-      "image": "https://picsum.photos/id/60/800/500"
+      "image": "https://picsum.photos/id/60/800/500",
+      "agentPageGroup": "A"
     },
     "lumen-cinema-6k": {
       "name": "Lumen Cinema 6K",
@@ -98,7 +106,8 @@ window.LUMEN_CATALOG = {
       "reasons": {
         "video": "6K RAW recording gives you the most room to grade and reframe."
       },
-      "image": "https://picsum.photos/id/201/800/500"
+      "image": "https://picsum.photos/id/201/800/500",
+      "agentPageGroup": "B"
     },
     "lumen-35mm-f18": {
       "name": "Lumen 35mm f/1.8",
@@ -116,7 +125,8 @@ window.LUMEN_CATALOG = {
       "reasons": {
         "travel": "One small prime that handles streets, food and dim interiors."
       },
-      "image": "https://picsum.photos/id/1074/800/500"
+      "image": "https://picsum.photos/id/1074/800/500",
+      "agentPageGroup": "A"
     },
     "lumen-50mm-f14": {
       "name": "Lumen 50mm f/1.4",
@@ -134,7 +144,8 @@ window.LUMEN_CATALOG = {
       "reasons": {
         "portrait": "f/1.4 keeps the eyes sharp and lets the background fall away."
       },
-      "image": "https://picsum.photos/id/1080/800/500"
+      "image": "https://picsum.photos/id/1080/800/500",
+      "agentPageGroup": "B"
     },
     "lumen-24-70mm-f28": {
       "name": "Lumen 24-70mm f/2.8",
@@ -153,7 +164,8 @@ window.LUMEN_CATALOG = {
         "travel": "Wide to short telephoto in one lens, so you change glass less often.",
         "video": "Constant f/2.8 means exposure stays put while you zoom."
       },
-      "image": "https://picsum.photos/id/1050/800/500"
+      "image": "https://picsum.photos/id/1050/800/500",
+      "agentPageGroup": "B"
     },
     "lumen-70-200mm-f4": {
       "name": "Lumen 70-200mm f/4",
@@ -171,7 +183,8 @@ window.LUMEN_CATALOG = {
       "reasons": {
         "portrait": "Longer focal lengths flatter faces and compress the background."
       },
-      "image": "https://picsum.photos/id/1015/800/500"
+      "image": "https://picsum.photos/id/1015/800/500",
+      "agentPageGroup": "A"
     },
     "aperture-carbon-tripod": {
       "name": "Aperture Carbon Tripod",
@@ -186,7 +199,8 @@ window.LUMEN_CATALOG = {
       "summary": "A carbon fibre tripod for long exposures and steady video.",
       "bestFor": "Landscapes, night shots and video",
       "reasons": {},
-      "image": "https://picsum.photos/id/1067/800/500"
+      "image": "https://picsum.photos/id/1067/800/500",
+      "agentPageGroup": "A"
     },
     "everyday-sling-bag": {
       "name": "Everyday Sling Bag",
@@ -201,7 +215,8 @@ window.LUMEN_CATALOG = {
       "summary": "A sling bag for one body and a couple of lenses.",
       "bestFor": "Day trips with a small kit",
       "reasons": {},
-      "image": "https://picsum.photos/id/1069/800/500"
+      "image": "https://picsum.photos/id/1069/800/500",
+      "agentPageGroup": "B"
     },
     "nd-filter-kit": {
       "name": "ND Filter Kit",
@@ -216,7 +231,8 @@ window.LUMEN_CATALOG = {
       "summary": "Neutral density filters for bright light and long exposures.",
       "bestFor": "Video in daylight and long exposures",
       "reasons": {},
-      "image": "https://picsum.photos/id/1084/800/500"
+      "image": "https://picsum.photos/id/1084/800/500",
+      "agentPageGroup": "A"
     }
   }
 };

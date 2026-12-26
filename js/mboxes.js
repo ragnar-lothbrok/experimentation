@@ -22,6 +22,7 @@
     if (d.vertical) { p.vertical = d.vertical; }
     if (d.pageType) { p.pageType = d.pageType; }
     if (d.productId) { p.productId = d.productId; }
+    if (d.agentPageGroup) { p.agentPageGroup = d.agentPageGroup; }
     if (window.aiReferral) { Object.assign(p, window.aiReferral.params()); }
     return p;
   }

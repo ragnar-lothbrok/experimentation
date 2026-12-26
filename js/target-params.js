@@ -12,6 +12,7 @@ function targetPageParams() {
   if (d.vertical) { params.vertical = d.vertical; }
   if (d.pageType) { params.pageType = d.pageType; }
   if (d.productId) { params.productId = d.productId; }
+  if (d.agentPageGroup) { params.agentPageGroup = d.agentPageGroup; }
   // AI referral context (js/ai-referral.js): aiReferral, aiSource, aiAttribution, aiIntent...
   if (window.aiReferral) { Object.assign(params, window.aiReferral.params()); }
   return params;

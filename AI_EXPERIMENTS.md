@@ -82,6 +82,34 @@ The AI test lab has the same split for the current browser. Its links open as a 
 (`newvisitor=1` clears the Target cookie and the demo cart), so each one counts as a visitor in
 Target. Do not run this together with activity 2, which changes the same pages.
 
+## AI agents
+
+People sent by an assistant and agents acting for a person are different audiences. Keep their
+results apart. Open **AI test lab › AI agents** for the questions and expected answers.
+
+**Agents that only read the HTML.** They never run Target's script, so an activity cannot change
+what they see. The test splits pages: `tools/build_products.py` puts half of each category in group B,
+which has a details block and fuller schema.org data in the HTML. Everyone sees the same page at a
+given address. Compare how completely assistants answer about A and B products, and compare orders
+from AI-referred people by the `agentPageGroup` mbox parameter. With 11 products this shows the
+method; it is far too few pages to prove an effect on traffic.
+
+**Agents that use a browser.** These can be in a Target activity:
+
+| Setting | Value |
+|---|---|
+| Type | A/B test, Form-Based Experience Composer, 50 / 50 |
+| Location | `agent-tools` (shop, product and cart pages) |
+| Audience | `visitorType` equals `agent` |
+| A | `{"experience": "control"}` |
+| B | `{"experience": "tools"}` (offers WebMCP actions) |
+| Goal | Viewed an mbox, `cart-add` or `orderConfirmPage` |
+
+`visitorType` is `agent` only when the browser declares an AI agent or says it is automated. An agent
+in an ordinary browser looks like a person. Exclude `visitorType` equals `agent` from tests meant for people.
+
+WebMCP is a draft. The tools use `window.toolManager` as in the 24 December 2026 draft and do nothing where it is missing.
+
 ## Testing
 
 Open **AI test lab** in the menu. It builds visit links, shows what this tab sends to Target, and
@@ -89,7 +117,8 @@ counts what this browser recorded. "Preview" links use `?mock=` and never ask Ta
 mbox, so they do not count as visitors in an activity.
 
 - Tagged referral: use a link from the lab.
-- Observed referral: put the published link in an AI chat and click it there.
+- Real AI link: ask an assistant about a page and click its link. ChatGPT adds `utm_source=chatgpt.com` and
+  sends no referrer (checked 26 December 2026), so it counts as a tagged referral.
 - Not AI: choose Google search in the lab. The page should stay as it is.
 
 The lab's table covers one browser only. Use the Target report for results.

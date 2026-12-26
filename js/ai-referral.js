@@ -61,6 +61,14 @@
     try { localStorage.removeItem('lumen.cart'); } catch (e) { /* storage blocked */ }
   }
 
+  // Is this browser driven by an AI agent? Only declared or detectable signals:
+  //   declared    the user agent names an AI agent
+  //   automation  the browser says it is automated (AI agents, but also test scripts)
+  // An agent using an ordinary browser is not detectable here and counts as 'none'. Agents that
+  // only fetch the HTML never run this script, so they are not counted at all.
+  var AGENT_UA = /ChatGPT-User|OAI-SearchBot|GPTBot|Claude-User|Claude-SearchBot|ClaudeBot|Perplexity-User|PerplexityBot/i;
+  var agentSignal = AGENT_UA.test(navigator.userAgent) ? 'declared' : (navigator.webdriver ? 'automation' : 'none');
+
   var visit = read();
   var isNew = !visit || isArrival;
   if (isNew) {
@@ -88,6 +96,7 @@
     visit: visit,
     isNewVisit: isNew,
     isAi: visit.source !== 'none',
+    isAgent: agentSignal !== 'none',
     save: function () { save(visit); },
     // Sent as mbox parameters with every Target request. Build audiences on these.
     params: function () {
@@ -97,7 +106,9 @@
         aiAttribution: visit.attribution,
         aiIntent: visit.intent || 'unknown',
         aiProduct: visit.product || 'unknown',
-        landingPage: visit.landingPage
+        landingPage: visit.landingPage,
+        visitorType: agentSignal === 'none' ? 'person_or_unknown' : 'agent',
+        agentSignal: agentSignal
       };
     }
   };

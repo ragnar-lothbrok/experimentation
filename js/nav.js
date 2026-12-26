@@ -46,7 +46,13 @@
         { label: 'Travel', href: 'industries/travel-hotels.html' }
       ]
     },
-    { key: 'ai', label: 'AI test lab', href: 'ai/index.html' },
+    {
+      key: 'ai', label: 'AI test lab', href: 'ai/index.html',
+      children: [
+        { label: 'AI visitors', href: 'ai/index.html' },
+        { label: 'AI agents', href: 'ai/agents.html' }
+      ]
+    },
     { key: 'about', label: 'About', href: 'about.html' }
   ];
 

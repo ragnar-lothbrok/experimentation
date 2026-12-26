@@ -72,8 +72,8 @@
 
   function renderSplit(events) {
     var NAMES = { control: 'A: normal page', reassurance: 'B: returns, warranty, shipping' };
-    var groups = summarise(events, function (e) {
-      return e.mbox === 'pdp-buy-box' && e.experience + '|' + (e.aiSource === 'none' ? 'other' : 'ai');
+    var groups = summarise(events, function (e) { // AI agents are not people: kept out of this split
+      return e.visitorType !== 'agent' && e.mbox === 'pdp-buy-box' && e.experience + '|' + (e.aiSource === 'none' ? 'other' : 'ai');
     });
     var seen = Object.keys(groups).map(function (k) { return k.split('|')[0]; });
     var rows = ['control', 'reassurance'].concat(seen).filter(function (x, i, all) { return all.indexOf(x) === i; }).map(function (exp) {

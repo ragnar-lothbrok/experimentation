@@ -437,3 +437,9 @@ video, iframe { display: block; width: 100%; border: none; }
 .lab-form select { display: block; width: 100%; margin-top: 4px; padding: 9px; font: inherit; color: var(--text); background: var(--card); border: 1px solid #bbb; border-radius: 5px; }
 .lab-url { display: block; margin: 16px 0; padding: 12px; background: var(--card); border-radius: 5px; overflow-wrap: anywhere; }
 @media (max-width: 700px) { .pdp { grid-template-columns: 1fr; } }
+.facts { margin-top: 32px; background: var(--card); border-radius: 10px; padding: 14px 18px; }
+.facts summary { cursor: pointer; font-weight: bold; }
+.facts h2 { font-size: 1.1rem; margin: 18px 0 6px; }
+.agent-q { background: var(--card); border-radius: 5px; padding: 12px; margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; font: inherit; }
+/* The last menus sit near the right edge: open them leftwards so they stay on screen. */
+@media (min-width: 769px) { .has-dropdown:nth-last-child(-n+2) > .dropdown { left: auto; right: 0; } }
