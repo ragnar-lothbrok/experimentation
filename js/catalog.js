@@ -49,7 +49,7 @@ window.LUMEN_CATALOG = {
         "video": "Records 4K, so one body covers both stills and clips."
       },
       "image": "https://picsum.photos/id/250/800/500",
-      "agentPageGroup": "A"
+      "agentPageGroup": "B"
     },
     "lumen-z7": {
       "name": "Lumen Z7 Full-Frame",
@@ -68,7 +68,7 @@ window.LUMEN_CATALOG = {
         "portrait": "The full-frame sensor gives softer backgrounds, and 45MP leaves room to crop."
       },
       "image": "https://picsum.photos/id/119/800/500",
-      "agentPageGroup": "B"
+      "agentPageGroup": "A"
     },
     "lumen-pocket": {
       "name": "Lumen Pocket",
@@ -126,7 +126,7 @@ window.LUMEN_CATALOG = {
         "travel": "One small prime that handles streets, food and dim interiors."
       },
       "image": "https://picsum.photos/id/1074/800/500",
-      "agentPageGroup": "A"
+      "agentPageGroup": "B"
     },
     "lumen-50mm-f14": {
       "name": "Lumen 50mm f/1.4",
@@ -145,7 +145,7 @@ window.LUMEN_CATALOG = {
         "portrait": "f/1.4 keeps the eyes sharp and lets the background fall away."
       },
       "image": "https://picsum.photos/id/1080/800/500",
-      "agentPageGroup": "B"
+      "agentPageGroup": "A"
     },
     "lumen-24-70mm-f28": {
       "name": "Lumen 24-70mm f/2.8",
